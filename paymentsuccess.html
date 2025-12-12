@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran Berhasil</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <div class="min-h-screen bg-gradient-to-b from-blue-50 to-white flex items-center justify-center p-4">
+    <div class="w-full max-w-lg border-0 shadow-2xl bg-white rounded-lg">
+      <div class="pt-12 pb-8 text-center">
+        <div class="flex justify-center mb-6">
+          <div class="bg-green-100 p-4 rounded-full">
+            <!-- CheckCircle2 Icon -->
+            <svg class="w-20 h-20 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-3">Pembayaran Berhasil!</h1>
+        <p class="text-gray-600 mb-8">
+          Terima kasih! 100 Diamonds telah ditambahkan ke akun game Anda.
+        </p>
+
+        <!-- Transaction Details -->
+        <div class="bg-blue-50 rounded-xl p-6 mb-8 text-left">
+          <h3 class="font-semibold text-lg mb-4 text-gray-900">Detail Transaksi</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-600">ID Transaksi</span>
+              <span class="font-semibold text-gray-900">TXN123456</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Game</span>
+              <span class="font-semibold text-gray-900">Mobile Legends</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Paket</span>
+              <span class="font-semibold text-gray-900">100 Diamonds</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">User ID</span>
+              <span class="font-semibold text-gray-900">123456789</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Server ID</span>
+              <span class="font-semibold text-gray-900">2001</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Metode Pembayaran</span>
+              <span class="font-semibold text-gray-900">BCA Virtual Account</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t">
+              <span class="text-gray-900 font-semibold">Total Bayar</span>
+              <span class="font-bold text-blue-600 text-lg">
+                Rp 50.000
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-3">
+          <a href="/dashboard" class="block w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg font-semibold transition-all duration-300 rounded-lg text-center">
+            <!-- Download Icon -->
+            <svg class="inline mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Lihat Riwayat Transaksi
+          </a>
+          <a href="/" class="block w-full py-6 text-lg font-semibold transition-all duration-300 border-2 border-gray-300 hover:bg-blue-50 rounded-lg text-center">
+            <!-- Home Icon -->
+            <svg class="inline mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            Kembali ke Beranda
+          </a>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-6">
+          📧 Bukti transaksi telah dikirim ke email Anda
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Initialize Lucide Icons (if needed, but SVGs are inline) -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

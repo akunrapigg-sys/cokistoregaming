@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    /* Custom styles for interactivity */
+    .payment-method.selected {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .payment-method {
+      transition: all 0.3s;
+    }
+    .payment-method:hover {
+      border-color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-6 px-4 shadow-lg">
+      <div class="max-w-7xl mx-auto">
+        <button onclick="history.back()" class="text-white hover:bg-white/20 mb-4 transition-colors duration-300 flex items-center px-4 py-2 rounded">
+          <!-- ArrowLeft Icon -->
+          <svg class="mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Kembali
+        </button>
+        <h1 class="text-3xl font-bold">Checkout</h1>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left Column - Payment Methods -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Order Details -->
+          <div class="bg-white border-0 shadow-lg rounded-lg">
+            <div class="p-6">
+              <h2 class="text-xl font-bold mb-4">Detail Pesanan</h2>
+              <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
+                <img src="https://via.placeholder.com/80x80?text=Game" alt="Mobile Legends" class="w-20 h-20 rounded-lg object-cover" />
+                <div class="flex-1">
+                  <h3 class="font-bold text-lg text-gray-900">Mobile Legends</h3>
+                  <p class="text-gray-600">100 Diamonds</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">MOBA</span>
+                    <span class="bg-red-500 text-white px-2 py-1 rounded text-xs">-10%</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-400 line-through">Rp 50.000</p>
+                  <p class="text-xl font-bold text-blue-600">Rp 45.000</p>
+                </div>
+              </div>
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">User ID:</span>
+                  <span class="font-semibold text-gray-900">123456789</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Server ID:</span>
+                  <span class="font-semibold text-gray-900">2001</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="bg-white border-0 shadow-lg rounded-lg">
+            <div class="p-6">
+              <h2 class="text-xl font-bold mb-4">Pilih Metode Pembayaran</h2>
+              <div class="space-y-3">
+                <!-- BCA Virtual Account -->
+                <div class="payment-method relative cursor-pointer rounded-xl border-2 p-4 flex items-center gap-4" data-id="bca" onclick="selectPayment('bca')">
+                  <div class="absolute -top-2 -right-2 bg-blue-600 rounded-full p-1 hidden check-icon">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-900">BCA Virtual Account</p>
+                    <p class="text-sm text-gray-600">Bank Transfer</p>
+                  </div>
+                </div>
+                <!-- Gopay -->
+                <div class="payment-method relative cursor-pointer rounded-xl border-2 p-4 flex items-center gap-4" data-id="gopay" onclick="selectPayment('gopay')">
+                  <div class="absolute -top-2 -right-2 bg-blue-600 rounded-full p-1 hidden check-icon">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-900">Gopay</p>
+                    <p class="text-sm text-gray-600">E-Wallet</p>
+                  </div>
+                </div>
+                <!-- OVO -->
+                <div class="payment-method relative cursor-pointer rounded-xl border-2 p-4 flex items-center gap-4" data-id="ovo" onclick="selectPayment('ovo')">
+                  <div class="absolute -top-2 -right-2 bg-blue-600 rounded-full p-1 hidden check-icon">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-900">OVO</p>
+                    <p class="text-sm text-gray-600">E-Wallet</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Payment Summary -->
+        <div class="lg:col-span-1">
+          <div class="bg-white border-0 shadow-lg rounded-lg sticky top-4">
+            <div class="p-6">
+              <h2 class="text-xl font-bold mb-4">Ringkasan Pembayaran</h2>
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-600">Harga Paket</span>
+                    <span class="font-semibold text-gray-900">Rp 50.000</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-600">Diskon (10%)</span>
+                    <span class="font-semibold text-green-600">-Rp 5.000</span>
+                  </div>
+                  <div class="flex justify-between text-sm payment-method-info hidden">
+                    <span class="text-gray-600">Metode Pembayaran</span>
+                    <span class="font-semibold text-gray-900" id="selected-method">BCA Virtual Account</span>
+                  </div>
+                </div>
+
+                <div class="border-t pt-4">
+                  <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-semibold text-gray-900">Total Bayar</span>
+                    <span class="text-2xl font-bold text-blue-600">Rp 45.000</span>
+                  </div>
+
+                  <button id="pay-button" onclick="handlePayment()" disabled class="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg font-semibold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none rounded-lg">
+                    Bayar Sekarang
+                  </button>
+                </div>
+
+                <div class="text-xs text-gray-500 text-center mt-4">
+                  <p>🔒 Pembayaran Anda aman dan terenkripsi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedPayment = null;
+
+    function selectPayment(methodId) {
+      // Remove selected class from all
+      document.querySelectorAll('.payment-method').forEach(el => {
+        el.classList.remove('selected');
+        el.querySelector('.check-icon').classList.add('hidden');
+      });
+
+      // Add selected class to clicked
+      const selectedEl = document.querySelector(`[data-id="${methodId}"]`);
+      selectedEl.classList.add('selected');
+      selectedEl.querySelector('.check-icon').classList.remove('hidden');
+
+      selectedPayment = methodId;
+      document.getElementById('selected-method').textContent = selectedEl.querySelector('.flex-1 p').textContent;
+      document.querySelector('.payment-method-info').classList.remove('hidden');
+      document.getElementById('pay-button').disabled = false;
+    }
+
+    function handlePayment() {
+      if (!selectedPayment) {
+        alert('Pilih metode pembayaran terlebih dahulu');
+        return;
+      }
+
+      // Simulate processing
+      const button = document.getElementById('pay-button');
+      button.innerHTML = '<svg class="inline mr-2 w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Memproses...';
+      button.disabled = true;
+
+      setTimeout(() => {
+        // Simulate success and redirect
+        alert('Pembayaran Berhasil! 100 Diamonds telah ditambahkan ke akun Anda');
+        window.location.href = 'payment-success.html'; // Assuming you have the success page
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
